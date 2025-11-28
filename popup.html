@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>CentrAlign Agent</title>
+
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --fg: #111;
+    --panel: #ffffff;
+    --border: #e3e7ee;
+    --accent: #2f6bff;
+    --muted: #6a7380;
+    --code-bg: #0d1117;
+  }
+
+  body {
+    font-family: Inter,Segoe UI,Arial,sans-serif;
+    margin: 0;
+    padding: 14px;
+    width: 520px;
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  h3 { margin: 0 0 6px 0; }
+
+  textarea {
+    width: 100%;
+    height: 90px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    resize: vertical;
+    font-size: 14px;
+    background: #fff;
+  }
+
+  .controls {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  select, button {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+  }
+
+  button.secondary {
+    background: #fff;
+    color: var(--fg);
+  }
+
+  .panel {
+    background: var(--panel);
+    margin-top: 14px;
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .muted { color: var(--muted); font-size: 12px; }
+
+  .match {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+
+  .score { float: right; font-weight: 600; }
+
+  .top-buttons {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .tracepre {
+    background: var(--code-bg);
+    border-radius: 8px;
+    padding: 10px;
+    color: #fff;
+    max-height: 220px;
+    overflow: auto;
+    font-size: 12px;
+  }
+
+  .loading {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #fff;
+    border-left-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg);} }
+</style>
+</head>
+
+<body>
+
+<h3>CentrAlign Agent</h3>
+<div class="muted">Local tools</div>
+
+<textarea id="query" placeholder="Type your question..."></textarea>
+
+<div class="controls">
+  <select id="mode" title="Choose planner mode">
+    <option value="auto">Auto</option>
+    <option value="semantic_search">Semantic</option>
+    <option value="keyword_search">Keyword</option>
+    <option value="hybrid">Hybrid</option>
+  </select>
+
+  <button id="runBtn" class="primary">Run</button>
+  <button id="clearBtn" class="secondary">Clear</button>
+  <button id="copyBtn" class="secondary">Copy Best</button>
+</div>
+
+<div class="panel">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <div><strong>Best Match</strong> <span id="updated" class="muted">—</span></div>
+    <div class="muted">Score: <span id="score">—</span></div>
+  </div>
+  <div id="bestMatch" class="match">—</div>
+
+  <div style="margin-top:10px;">
+    <strong>Top Results</strong>
+    <div id="topList" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="top-buttons">
+    <button id="toggleTrace" class="secondary">Show Trace</button>
+    <button id="downloadTrace" class="secondary">Download Trace</button>
+  </div>
+
+  <div id="tracePanel" style="display:none; margin-top:10px;">
+    <pre id="tracePre" class="tracepre">—</pre>
+  </div>
+</div>
+<p>developed by <a href="https://github.com/kh-parveg-hossain" target="_blank">kh-parveg-hossain</a></p>
+<script src="popup.js"></script>
+</body>
+</html>

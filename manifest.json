@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "CentrAlign Agent ",
+  "version": "2.1.0",
+  "description": "Final improved UI + Option A planner: semantic+keyword+hybrid + Pinecone stub fallback.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
