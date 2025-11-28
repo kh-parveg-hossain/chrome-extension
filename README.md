@@ -8,7 +8,7 @@ Files:
 - agent.js
 - icon16.png, icon48.png, icon128.png
 
-How to load:// ...existing code...
+
 
 # CentrAlign Agent
 
@@ -61,7 +61,6 @@ Open any of the files above to inspect the implementation.
 ## License & Attribution
 Made for demo and experimentation. Developer: https://github.com/kh-parveg-hossain
 
-// ...existing code...
 1. Unzip folder
 2. Open chrome://extensions
 3. Enable Developer mode
